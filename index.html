@@ -15,8 +15,8 @@
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Diagnostic Accuracy Summaries for Binary Classifiers">
-<meta name="description" content="Summarizes the diagnostic accuracy of predicted probabilities against a binary reference standard. Reports sensitivity, specificity, predictive values, likelihood ratios, the area under the receiver operating characteristic (ROC) curve, and other measures with confidence intervals, overall, across thresholds, and by subgroup. Includes tests to compare models, such as DeLong et al. (1988) &lt;doi:10.2307/2531595&gt; for ROC curves, an intention-to-diagnose analysis for tests with ungradable results (Schuetz et al. 2012 &lt;doi:10.1136/bmj.e6717&gt;), and plots such as ROC, precision-recall, calibration, and decision curves (Vickers and Elkin 2006 &lt;doi:10.1177/0272989X06295361&gt;).">
-<meta property="og:description" content="Summarizes the diagnostic accuracy of predicted probabilities against a binary reference standard. Reports sensitivity, specificity, predictive values, likelihood ratios, the area under the receiver operating characteristic (ROC) curve, and other measures with confidence intervals, overall, across thresholds, and by subgroup. Includes tests to compare models, such as DeLong et al. (1988) &lt;doi:10.2307/2531595&gt; for ROC curves, an intention-to-diagnose analysis for tests with ungradable results (Schuetz et al. 2012 &lt;doi:10.1136/bmj.e6717&gt;), and plots such as ROC, precision-recall, calibration, and decision curves (Vickers and Elkin 2006 &lt;doi:10.1177/0272989X06295361&gt;).">
+<meta name="description" content="Summarizes the diagnostic accuracy of predicted probabilities against a binary reference standard. Reports sensitivity, specificity, predictive values, likelihood ratios, the area under the receiver operating characteristic (ROC) curve, and other measures with confidence intervals, overall, across thresholds, and by subgroup. Includes tests to compare models, such as DeLong et al. (1988) &lt;doi:10.2307/2531595&gt; for ROC curves, the intention-to-diagnose analysis of Schuetz et al. (2012) &lt;doi:10.1136/bmj.e6717&gt; for tests with ungradable results, and plots such as ROC, precision-recall, and calibration curves, and the decision curves of Vickers and Elkin (2006) &lt;doi:10.1177/0272989X06295361&gt;.">
+<meta property="og:description" content="Summarizes the diagnostic accuracy of predicted probabilities against a binary reference standard. Reports sensitivity, specificity, predictive values, likelihood ratios, the area under the receiver operating characteristic (ROC) curve, and other measures with confidence intervals, overall, across thresholds, and by subgroup. Includes tests to compare models, such as DeLong et al. (1988) &lt;doi:10.2307/2531595&gt; for ROC curves, the intention-to-diagnose analysis of Schuetz et al. (2012) &lt;doi:10.1136/bmj.e6717&gt; for tests with ungradable results, and plots such as ROC, precision-recall, and calibration curves, and the decision curves of Vickers and Elkin (2006) &lt;doi:10.1177/0272989X06295361&gt;.">
 <meta property="og:image" content="https://overdodactyl.github.io/diagnosticSummary/logo.png">
 </head>
 <body>
@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="index.html">diagnosticSummary</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -68,15 +68,18 @@
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
-<p>You can install the development version from <a href="https://github.com/" class="external-link">GitHub</a> with:</p>
+<p>Install the released version from <a href="https://CRAN.R-project.org/package=diagnosticSummary" class="external-link">CRAN</a>:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"diagnosticSummary"</span><span class="op">)</span></span></code></pre></div>
+<p>Or the development version from <a href="https://github.com/overdodactyl/diagnosticSummary" class="external-link">GitHub</a>:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("devtools")</span></span>
 <span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"overdodactyl/diagnosticSummary"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="example">Example<a class="anchor" aria-label="anchor" href="#example"></a>
 </h2>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://overdodactyl.github.io/diagnosticSummary/">diagnosticSummary</a></span><span class="op">)</span></span>
 <span><span class="co"># Load sample data</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"dx_heart_failure"</span><span class="op">)</span></span>
@@ -88,7 +91,7 @@
 <span><span class="co">#&gt; 4  (20,50] Female     0 0.017567313 (20,50] - Female   0.09326425</span></span>
 <span><span class="co">#&gt; 5  (20,50] Female     0 0.017517025 (20,50] - Female   0.04878049</span></span>
 <span><span class="co">#&gt; 6  (20,50]   Male     0 0.051570734   (20,50] - Male   0.10982659</span></span></code></pre></div>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span></span>
 <span><span class="co"># Create dx object</span></span>
 <span><span class="va">dx_obj</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/dx.html">dx</a></span><span class="op">(</span></span>
@@ -102,7 +105,7 @@
 <span>  grouping_variables <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"AgeGroup"</span>, <span class="st">"Sex"</span>, <span class="st">"AgeSex"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p>Printing the object gives a short overview:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">dx_obj</span></span>
 <span><span class="co">#&gt; Diagnostic summary (dx)</span></span>
 <span><span class="co">#&gt;   Predictions: predicted</span></span>
@@ -121,7 +124,7 @@
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Use summary() or as.data.frame() for all measures.</span></span></code></pre></div>
 <p><code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> shows every measure, and <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame()</a></code> returns them with unformatted estimates and confidence limits:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">dx_obj</span>, variable <span class="op">=</span> <span class="st">"Overall"</span>, show_var <span class="op">=</span> <span class="cn">FALSE</span>, show_label <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
 <table class="table">
 <thead><tr>
@@ -244,14 +247,14 @@
 <div class="section level2">
 <h2 id="plots">Plots<a class="anchor" aria-label="anchor" href="#plots"></a>
 </h2>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/dx_plot_roc.html">dx_plot_roc</a></span><span class="op">(</span><span class="va">dx_obj</span><span class="op">)</span></span></code></pre></div>
 <p><img src="reference/figures/README-roc-1.svg" width="60%"></p>
 </div>
 <div class="section level2">
 <h2 id="comparing-models">Comparing models<a class="anchor" aria-label="anchor" href="#comparing-models"></a>
 </h2>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">dx_rf</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/dx.html">dx</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">dx_heart_failure</span>,</span>
 <span>  true_varname <span class="op">=</span> <span class="st">"truth"</span>,</span>
@@ -275,7 +278,7 @@
 <h2 id="missing-predictions">Missing predictions<a class="anchor" aria-label="anchor" href="#missing-predictions"></a>
 </h2>
 <p>If some predictions are missing, for example because a case failed quality control, <code><a href="reference/dx_itd.html">dx_itd()</a></code> keeps those cases as ungradable results in a 3x2 intention-to-diagnose analysis. It reports the diagnostic yield, post-test disease risks and likelihood ratios for each result, and worst-case performance, which counts every ungradable result as incorrect.</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">data_missing</span> <span class="op">&lt;-</span> <span class="va">dx_heart_failure</span></span>
 <span><span class="va">data_missing</span><span class="op">$</span><span class="va">predicted</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">261</span>, by <span class="op">=</span> <span class="fl">20</span><span class="op">)</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="cn">NA</span></span>
 <span></span>
@@ -345,6 +348,7 @@
 <div class="dev-status">
 <h2 data-toc-skip>Dev status</h2>
 <ul class="list-unstyled">
+<li><a href="https://CRAN.R-project.org/package=diagnosticSummary" class="external-link"><img src="https://www.r-pkg.org/badges/version/diagnosticSummary" alt="CRAN status"></a></li>
 <li><a href="https://lifecycle.r-lib.org/articles/stages.html#stable" class="external-link"><img src="https://img.shields.io/badge/lifecycle-stable-brightgreen.svg" alt="Lifecycle: stable"></a></li>
 <li><a href="https://github.com/overdodactyl/diagnosticSummary/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/overdodactyl/diagnosticSummary/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a></li>
 </ul>

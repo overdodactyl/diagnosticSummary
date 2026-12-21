@@ -18,8 +18,16 @@ handles missing predictions.
 
 ## Installation
 
-You can install the development version from
-[GitHub](https://github.com/) with:
+Install the released version from
+[CRAN](https://CRAN.R-project.org/package=diagnosticSummary):
+
+``` r
+
+install.packages("diagnosticSummary")
+```
+
+Or the development version from
+[GitHub](https://github.com/overdodactyl/diagnosticSummary):
 
 ``` r
 
