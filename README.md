@@ -5,6 +5,8 @@
 
 <!-- badges: start -->
 
+[![CRAN
+status](https://www.r-pkg.org/badges/version/diagnosticSummary)](https://CRAN.R-project.org/package=diagnosticSummary)
 [![Lifecycle:
 stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
 [![R-CMD-check](https://github.com/overdodactyl/diagnosticSummary/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/overdodactyl/diagnosticSummary/actions/workflows/R-CMD-check.yaml)
@@ -24,8 +26,15 @@ predictions.
 
 ## Installation
 
-You can install the development version from
-[GitHub](https://github.com/) with:
+Install the released version from
+[CRAN](https://CRAN.R-project.org/package=diagnosticSummary):
+
+``` r
+install.packages("diagnosticSummary")
+```
+
+Or the development version from
+[GitHub](https://github.com/overdodactyl/diagnosticSummary):
 
 ``` r
 # install.packages("devtools")
