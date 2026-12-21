@@ -2,6 +2,8 @@
 
 ## diagnosticSummary 0.1.0
 
+CRAN release: 2026-12-20
+
 - Initial CRAN submission
 
 ## diagnosticSummary 0.0.2.20

@@ -10,7 +10,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/overdodactyl/diagnosticSummary/blob/master/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/overdodactyl/diagnosticSummary/blob/v0.1.0/DESCRIPTION)
 
 Johnson P, Carter R (2026). *diagnosticSummary: Diagnostic Accuracy
 Summaries for Binary Classifiers*. R package version 0.1.0,
