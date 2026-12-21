@@ -1,6 +1,8 @@
+# diagnosticSummary (development version)
+
 # diagnosticSummary 0.1.0
 
-* Initial CRAN submission
+* Initial CRAN release
 
 # diagnosticSummary 0.0.2.20
 
