@@ -80,8 +80,10 @@ summary(dx_obj, variable = "Overall", show_var = FALSE, show_label = FALSE)
 
 ## Plots
 
+Long measure names can be abbreviated with `abbreviate = TRUE` (see `?dx_abbreviations`), which helps the text fit under the curve.
+
 ```{r roc, fig.width = 6, fig.height = 6, out.width = "60%", dpi = 150}
-dx_plot_roc(dx_obj)
+dx_plot_roc(dx_obj, abbreviate = TRUE)
 ```
 
 ## Comparing models

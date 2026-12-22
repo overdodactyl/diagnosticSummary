@@ -1,5 +1,11 @@
 # diagnosticSummary (development version)
 
+* Measure names can be abbreviated, such as "PPV" for "Positive Predictive Value" (see `?dx_abbreviations` for the list). `summary()`, `as.data.frame()`, `dx_plot_roc()`, and `dx_plot_forest()` have a new `abbreviate` argument, which is `FALSE` by default. This helps the text on `dx_plot_roc()` fit under the curve. Results still store the full names.
+
+* Arguments that select measures by name accept abbreviations as well as full names: `measure` in `summary()` and `as.data.frame()`, and `measures` in `dx_plot_forest()`.
+
+* `summary_stats` in `dx_plot_roc()` accepts measure names as well as row numbers, such as `summary_stats = c("AUC ROC", "Sensitivity", "PPV")`.
+
 * `dx_delong()` and `dx_compare()` with `paired = FALSE` work with pROC 1.20, which changes the unpaired DeLong test: the p-value comes from the normal distribution instead of the t distribution, and a confidence interval for the difference in AUC is reported. Results with earlier versions of pROC are unchanged.
 
 * `dx_plot_rocs()` shows each model's AUC with its confidence interval, and the difference in AUC for each pair of models next to the DeLong p-value. Before, it showed only the p-values.
