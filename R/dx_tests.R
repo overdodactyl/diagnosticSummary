@@ -324,13 +324,15 @@ dx_g_test <- function(cm, detail = "full") {
 #' difference in AUC and its confidence interval, is provided. The difference is calculated
 #' as the AUC of `dx1` minus the AUC of `dx2`, so a negative estimate indicates that `dx2`
 #' has the higher AUC. The confidence interval gives a range of plausible values for the
-#' difference in AUC between the two models. A confidence interval is only available for
-#' paired comparisons.
+#' difference in AUC between the two models. For unpaired comparisons, a confidence
+#' interval is only available with pROC 1.20 or later; with earlier versions it is `NA`.
 #' The p-value is `NA` when either curve has fewer than two cases or two controls, since
 #' DeLong's variance is undefined.
 #'
 #' Paired comparisons use DeLong's Z statistic and the standard normal distribution.
-#' Unpaired comparisons use the t statistic from [pROC::roc.test()], with
+#' Unpaired comparisons depend on the installed version of pROC. With pROC 1.20 or
+#' later they also use a Z statistic and the standard normal distribution. With
+#' earlier versions they use the t statistic from [pROC::roc.test()], with
 #' Welch-Satterthwaite degrees of freedom, and the t distribution. The `notes`
 #' column says which statistic is reported in `statistic`.
 #' @examples
@@ -401,8 +403,8 @@ dx_delong <- function(dx1, dx2, detail = "full", paired = TRUE) {
   }
 }
 
-# Describe the statistic pROC reports: Z for paired curves, or t with degrees
-# of freedom for unpaired curves
+# Describe the statistic pROC reports: Z, or t with degrees of freedom for
+# unpaired curves with pROC before 1.20
 delong_statistic_note <- function(test) {
   if (is.null(test$parameter)) {
     return("Z statistic")
