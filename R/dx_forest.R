@@ -50,7 +50,8 @@ rescale <- function(x, to = c(0, 1), from = range(x, na.rm = TRUE, finite = TRUE
 #'     gtable, which can be edited with [dx_edit_cell()]).
 #' @param trans Method to transform the odds ratio by: `NA` (default) for none,
 #'     or "log10".
-#' @param measures Names of the measures to show as columns. "Odds Ratio" is
+#' @param measures Names of the measures to show as columns, as full names or
+#'     abbreviations (see [dx_abbreviations]). "Odds Ratio" is
 #'     required. Add "Breslow-Day" to show the p-value of the Breslow-Day test
 #'     of homogeneous odds ratios in the odds ratio column of each variable's
 #'     header row.
@@ -69,6 +70,10 @@ rescale <- function(x, to = c(0, 1), from = range(x, na.rm = TRUE, finite = TRUE
 #' @param fraction_multiline Logical. Should fractions be split onto 2 lines?
 #' @param or_lwd Line width for OR
 #' @param or_size Size of OR point
+#' @param abbreviate Logical. Should the column headers use abbreviations of
+#'     the measure names where there is one, such as "OR"? See
+#'     [dx_abbreviations]. Default is FALSE, which only abbreviates the
+#'     predictive values (PPV and NPV).
 #' @return A ggplot object, or a gtable if `return = "grid"`.
 #' @seealso [breslow_day_test()], [dx_odds_ratio()]
 #' @export
@@ -95,7 +100,8 @@ dx_plot_forest <- function(dx_obj, fraction = FALSE, breaks = NA, limits = NA,
                            header_fontsize = 10, body_fontsize = 9,
                            fraction_multiline = FALSE,
                            or_lwd = .8, or_size = .35,
-                           body_or_col = "black", footer_or_col = footer_col) {
+                           body_or_col = "black", footer_or_col = footer_col,
+                           abbreviate = FALSE) {
   if (!inherits(dx_obj, "dx")) {
     stop("`dx_plot_forest` needs a `dx` object, created with `dx()`", call. = FALSE)
   }
@@ -110,6 +116,10 @@ dx_plot_forest <- function(dx_obj, fraction = FALSE, breaks = NA, limits = NA,
     stop("limits should be greater than 0 when trans = \"log10\"", call. = FALSE)
   }
 
+  check_flag(abbreviate, "abbreviate")
+
+  # Measures can be given by full name or abbreviation
+  measures <- expand_measure(measures)
   stopifnot("Odds Ratio" %in% measures)
 
   if (identical(dx_obj$options$grouping_variables, NA)) {
@@ -171,8 +181,9 @@ dx_plot_forest <- function(dx_obj, fraction = FALSE, breaks = NA, limits = NA,
   tbl_data$group[indent] <- paste("   ", tbl_data$group[indent])
 
   names(tbl_data)[names(tbl_data) == "group"] <- "Group"
-  names(tbl_data) <- gsub("Positive Predictive Value", "PPV", names(tbl_data))
-  names(tbl_data) <- gsub("Negative Predictive Value", "NPV", names(tbl_data))
+  # The predictive values have always been abbreviated in the header
+  predictive <- names(tbl_data) %in% c("Positive Predictive Value", "Negative Predictive Value")
+  names(tbl_data)[predictive | abbreviate] <- abbreviate_measure(names(tbl_data)[predictive | abbreviate])
 
   table_theme <- gridExtra::ttheme_minimal(
     core = list(
@@ -288,7 +299,8 @@ dx_plot_forest <- function(dx_obj, fraction = FALSE, breaks = NA, limits = NA,
   )
 
   if (all(c("Odds Ratio", "Breslow-Day") %in% measures)) {
-    col <- which(names(tbl_data) == "Odds Ratio")
+    # The header may be abbreviated
+    col <- which(expand_measure(names(tbl_data)) == "Odds Ratio")
 
     g <- dx_edit_cell(
       g, bold_rows + 1, col, "core-fg",

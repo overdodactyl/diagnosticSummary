@@ -630,8 +630,8 @@ dx_plot_cm <- function(dx_obj, palette = c("#e5eef7", "#0057B8"), levels = c("-"
   }
   sens_label <- cell_label("Sensitivity", "Sensitivity")
   spec_label <- cell_label("Specificity", "Specificity")
-  npv_label <- cell_label("NPV", "Negative Predictive Value")
-  ppv_label <- cell_label("PPV", "Positive Predictive Value")
+  npv_label <- cell_label(abbreviate_measure("Negative Predictive Value"), "Negative Predictive Value")
+  ppv_label <- cell_label(abbreviate_measure("Positive Predictive Value"), "Positive Predictive Value")
 
 
   ggplot2::ggplot(mat, mapping = ggplot2::aes(x = .data$truth, y = .data$predicted)) +
@@ -677,8 +677,13 @@ dx_plot_cm <- function(dx_obj, palette = c("#e5eef7", "#0057B8"), levels = c("-"
 #' @param add_ref_circle Logical; if TRUE, includes a reference circle around the point of specified threshold. Default is TRUE.
 #' @param ref_lines_color Color for reference lines. Default is "#8a8887".
 #' @param circle_ref_color Color of the reference circle. Default is "#E4002B".
-#' @param summary_stats A vector of integers indicating which statistics to include on the ROC curve: row numbers of the overall measures in `as.data.frame(dx_obj)`. Default is c(1, 2, 3, 4, 5, 6, 7, 8).
+#' @param summary_stats Which statistics to include on the ROC curve, in the order given. Either a vector of
+#'   integers, the row numbers of the overall measures in `as.data.frame(dx_obj)`, or a character vector of
+#'   measure names, such as `c("AUC ROC", "Sensitivity", "PPV")`. Names can be full names or abbreviations
+#'   (see [dx_abbreviations]). Default is c(1, 2, 3, 4, 5, 6, 7, 8).
 #' @param filename File name to create on disk using `ggplot2::ggsave`. If left NA, no file will be created.
+#' @param abbreviate Logical; if TRUE, the text annotations use abbreviations of the measure names where there
+#'   is one, such as "PPV" (see [dx_abbreviations]). This helps the text fit under the curve. Default is FALSE.
 #'
 #' @return A ggplot object representing the ROC curve, allowing for further customization if desired.
 #'
@@ -715,8 +720,10 @@ dx_plot_roc <- function(dx_obj, curve_color = "#0057B8", fill_color = "#cfcdcb",
                         add_fractions = TRUE, axis_color = "#333333",
                         add_ref_circle = TRUE, ref_lines_color = "#8a8887",
                         circle_ref_color = "#E4002B",
-                        summary_stats = c(1, 2, 3, 4, 5, 6, 7, 8), filename = NA) {
+                        summary_stats = c(1, 2, 3, 4, 5, 6, 7, 8), filename = NA,
+                        abbreviate = FALSE) {
   check_plot_input(dx_obj)
+  check_flag(abbreviate, "abbreviate")
   measures <- overall_measures(dx_obj)
   sensdf <- measures$estimate[measures$measure == "Sensitivity"]
   specdf <- measures$estimate[measures$measure == "Specificity"]
@@ -783,10 +790,21 @@ dx_plot_roc <- function(dx_obj, curve_color = "#0057B8", fill_color = "#cfcdcb",
   }
 
   if (add_text) {
-    if (!is.numeric(summary_stats) || anyNA(summary_stats) ||
+    if (is.character(summary_stats)) {
+      # Measure names, in full or abbreviated
+      rows <- match(expand_measure(summary_stats), measures$measure)
+      if (anyNA(rows)) {
+        stop(paste0(
+          "summary_stats has names that are not measures: ",
+          paste(unique(summary_stats[is.na(rows)]), collapse = ", "),
+          ". Use names from the measure column of as.data.frame(dx_obj), or their abbreviations."
+        ), call. = FALSE)
+      }
+      summary_stats <- rows
+    } else if (!is.numeric(summary_stats) || anyNA(summary_stats) ||
       any(summary_stats < 1 | summary_stats > nrow(measures) | summary_stats != round(summary_stats))) {
       stop(paste0(
-        "summary_stats should be whole numbers between 1 and ", nrow(measures),
+        "summary_stats should be measure names or whole numbers between 1 and ", nrow(measures),
         ", the rows of the overall measures in as.data.frame(dx_obj)"
       ), call. = FALSE)
     }
@@ -806,7 +824,11 @@ dx_plot_roc <- function(dx_obj, curve_color = "#0057B8", fill_color = "#cfcdcb",
 
     diagsummary_resultsdf$y <- location_vector
 
-    diagsummary_resultsdf$label <- paste0(diagsummary_resultsdf$measure, ":  ", diagsummary_resultsdf$summary, diagsummary_resultsdf$numden)
+    measure_names <- diagsummary_resultsdf$measure
+    if (abbreviate) {
+      measure_names <- abbreviate_measure(measure_names)
+    }
+    diagsummary_resultsdf$label <- paste0(measure_names, ":  ", diagsummary_resultsdf$summary, diagsummary_resultsdf$numden)
 
 
     p <- p +
