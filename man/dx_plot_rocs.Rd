@@ -14,8 +14,8 @@ dx_plot_rocs(
 \arguments{
 \item{dx_comp}{A \code{dx_compare} object, created with \code{\link[=dx_compare]{dx_compare()}}.}
 
-\item{add_text}{Logical, whether to add DeLong's test results as text annotations
-on the plot. Defaults to TRUE.}
+\item{add_text}{Logical, whether to add the AUCs and DeLong's test results as text
+annotations on the plot. Defaults to TRUE.}
 
 \item{axis_color}{Color of the axes lines, specified as a color name or hex code.
 Defaults to "#333333".}
@@ -26,18 +26,24 @@ Defaults to "black".}
 \value{
 A ggplot object representing the ROC curves for the models included in the
 \code{dx_comp} object. Each model's ROC curve is color-coded, and the plot
-includes annotations for DeLong's test p-values if \code{add_text} is TRUE.
+includes annotations for the AUCs and DeLong's test if \code{add_text} is TRUE.
 }
 \description{
 Generates Receiver Operating Characteristic (ROC) curves for multiple models
-and overlays them for comparison. Optionally, it adds text annotations for DeLong's
-test results to indicate statistical differences between the models' Area Under
-the ROC Curve (AUC).
+and overlays them for comparison. Optionally, it adds text annotations with each
+model's Area Under the ROC Curve (AUC) and DeLong's test results for the
+differences between them.
 }
 \details{
 This function is a visualization tool that plots ROC curves for multiple
 models to facilitate comparison. It uses DeLong's test to statistically
 compare AUC values and, if desired, annotates the plot with the results.
+
+\if{html}{\out{<div class="sourceCode">}}\preformatted{     The annotations show the AUC of each model with its 95\% confidence
+     interval, followed by one line for each pair of models with the
+     difference in AUC (first model minus second), its 95\% confidence
+     interval when [dx_delong()] returns one, and the p-value from DeLong's test.
+}\if{html}{\out{</div>}}
 }
 \examples{
 \dontshow{if (requireNamespace("ggplot2", quietly = TRUE)) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}

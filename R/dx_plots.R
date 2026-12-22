@@ -984,13 +984,13 @@ dx_plot_thresholds <- function(dx_obj) {
 #' Plot ROC Curves for Multiple Models
 #'
 #' Generates Receiver Operating Characteristic (ROC) curves for multiple models
-#' and overlays them for comparison. Optionally, it adds text annotations for DeLong's
-#' test results to indicate statistical differences between the models' Area Under
-#' the ROC Curve (AUC).
+#' and overlays them for comparison. Optionally, it adds text annotations with each
+#' model's Area Under the ROC Curve (AUC) and DeLong's test results for the
+#' differences between them.
 #'
 #' @param dx_comp A `dx_compare` object, created with [dx_compare()].
-#' @param add_text Logical, whether to add DeLong's test results as text annotations
-#'                on the plot. Defaults to TRUE.
+#' @param add_text Logical, whether to add the AUCs and DeLong's test results as text
+#'                annotations on the plot. Defaults to TRUE.
 #' @param axis_color Color of the axes lines, specified as a color name or hex code.
 #'                   Defaults to "#333333".
 #' @param text_color Color of the text annotations, specified as a color name or hex code.
@@ -998,11 +998,16 @@ dx_plot_thresholds <- function(dx_obj) {
 #'
 #' @return A ggplot object representing the ROC curves for the models included in the
 #'         `dx_comp` object. Each model's ROC curve is color-coded, and the plot
-#'         includes annotations for DeLong's test p-values if `add_text` is TRUE.
+#'         includes annotations for the AUCs and DeLong's test if `add_text` is TRUE.
 #'
 #' @details This function is a visualization tool that plots ROC curves for multiple
 #'          models to facilitate comparison. It uses DeLong's test to statistically
 #'          compare AUC values and, if desired, annotates the plot with the results.
+#'
+#'          The annotations show the AUC of each model with its 95% confidence
+#'          interval, followed by one line for each pair of models with the
+#'          difference in AUC (first model minus second), its 95% confidence
+#'          interval when [dx_delong()] returns one, and the p-value from DeLong's test.
 #'
 #' @examplesIf requireNamespace("ggplot2", quietly = TRUE)
 #' dx_glm <- dx(data = dx_heart_failure, true_varname = "truth", pred_varname = "predicted")
@@ -1036,10 +1041,8 @@ dx_plot_rocs <- function(dx_comp, add_text = TRUE, axis_color = "#333333", text_
 
 
   if (add_text) {
-    text_df <- data.frame(
-      y = text_positions(nrow(delong)),
-      label = paste0(delong$models, ": ", sapply(delong$p_value, format_pvalue))
-    )
+    labels <- rocs_text(dx_comp$dx_list, delong)
+    text_df <- data.frame(y = text_positions(length(labels)), label = labels)
 
     p <- p +
       ggplot2::geom_text(
@@ -1050,6 +1053,20 @@ dx_plot_rocs <- function(dx_comp, add_text = TRUE, axis_color = "#333333", text_
   }
 
   return(p)
+}
+
+# Lines of text for dx_plot_rocs(): the AUC of each model, then the difference
+# in AUC and DeLong p-value for each pair
+rocs_text <- function(dx_list, delong) {
+  aucs <- vapply(dx_list, function(dx_obj) {
+    measures <- overall_measures(dx_obj)
+    measures$summary[measures$measure == "AUC ROC"]
+  }, character(1))
+
+  c(
+    paste0(names(dx_list), " AUC: ", aucs),
+    paste0(delong$models, ": ", delong$summary, ", ", sapply(delong$p_value, format_pvalue))
+  )
 }
 
 # ROC curve points from pROC, so the curve matches the AUC (including
