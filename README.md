@@ -135,8 +135,11 @@ Threshold= 0.3
 
 ## Plots
 
+Long measure names can be abbreviated with `abbreviate = TRUE` (see
+`?dx_abbreviations`), which helps the text fit under the curve.
+
 ``` r
-dx_plot_roc(dx_obj)
+dx_plot_roc(dx_obj, abbreviate = TRUE)
 ```
 
 <img src="man/figures/README-roc-1.svg" width="60%" />
