@@ -1,5 +1,9 @@
 # diagnosticSummary (development version)
 
+* `dx_delong()` and `dx_compare()` with `paired = FALSE` work with pROC 1.20, which changes the unpaired DeLong test: the p-value comes from the normal distribution instead of the t distribution, and a confidence interval for the difference in AUC is reported. Results with earlier versions of pROC are unchanged.
+
+* R 4.0.0 or later is required, as it is by pROC 1.20.
+
 # diagnosticSummary 0.1.0
 
 * Initial CRAN release
