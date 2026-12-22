@@ -1080,9 +1080,13 @@ test_that("Plot functions check their inputs", {
   expect_error(dx_plot_rocs(d), "`dx_plot_rocs` needs a `dx_compare` object, created with `dx_compare\\(\\)`")
 
   expect_error(dx_plot_probabilities(d, plot_type = "bogus"), "should be one of")
-  for (bad in list(40, 0, 1.5, NA, "1")) {
-    expect_error(dx_plot_roc(d, summary_stats = bad), "summary_stats should be whole numbers between 1 and 27")
+  for (bad in list(40, 0, 1.5, NA)) {
+    expect_error(
+      dx_plot_roc(d, summary_stats = bad),
+      "summary_stats should be measure names or whole numbers between 1 and 27"
+    )
   }
+  expect_error(dx_plot_roc(d, summary_stats = "1"), "summary_stats has names that are not measures: 1")
   for (bad in list(0, 2.5, NA, c(5, 10))) {
     expect_error(dx_plot_calibration(d, bins = bad), "bins should be a single whole number of at least 1")
   }
