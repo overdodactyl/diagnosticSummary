@@ -216,16 +216,28 @@ test_that("Unpaired DeLong test matches independent variances", {
   var2 <- stats::var(p2$v10) / p2$m + stats::var(p2$v01) / p2$n
   stat <- (p1$auc - p2$auc) / sqrt(var1 + var2)
 
-  # pROC compares the statistic to a t distribution with Welch-Satterthwaite
-  # degrees of freedom rather than a normal distribution
-  n1 <- p1$m + p1$n
-  n2 <- p2$m + p2$n
-  df <- (var1 + var2)^2 / (var1^2 / (n1 - 1) + var2^2 / (n2 - 1))
-
   res <- suppressWarnings(dx_delong(dx_glm, dx_rf, paired = FALSE))
   expect_equal(res$estimate, p1$auc - p2$auc)
   expect_equal(res$statistic, stat)
-  expect_equal(res$p_value, 2 * stats::pt(-abs(stat), df = df))
+
+  if (proc_unpaired_delong_is_normal()) {
+    # pROC 1.20 and later compare the statistic to a normal distribution and
+    # give a confidence interval for the difference
+    diff <- p1$auc - p2$auc
+    expect_equal(res$p_value, 2 * stats::pnorm(-abs(stat)))
+    expect_equal(
+      c(res$conf_low, res$conf_high),
+      diff + c(-1, 1) * stats::qnorm(.975) * sqrt(var1 + var2)
+    )
+  } else {
+    # Earlier versions compare it to a t distribution with Welch-Satterthwaite
+    # degrees of freedom, and give no interval
+    n1 <- p1$m + p1$n
+    n2 <- p2$m + p2$n
+    df <- (var1 + var2)^2 / (var1^2 / (n1 - 1) + var2^2 / (n2 - 1))
+    expect_equal(res$p_value, 2 * stats::pt(-abs(stat), df = df))
+    expect_true(is.na(res$conf_low) & is.na(res$conf_high))
+  }
 })
 
 

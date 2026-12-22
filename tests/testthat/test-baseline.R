@@ -26,6 +26,17 @@ test_that("Outputs match the saved baseline", {
   current$boot_measures[boot, boot_cols] <- NA
   expected$boot_measures[boot, boot_cols] <- NA
 
+  # The baseline was saved with pROC before 1.20, which changed the p-value,
+  # interval and note of the unpaired DeLong test. Those are checked against
+  # an independent calculation in test-references.R.
+  if (proc_unpaired_delong_is_normal()) {
+    delong <- expected$compare_unpaired$test == "DeLong's test for ROC curves"
+    expect_true(any(delong))
+    delong_cols <- c("summary", "p_value", "conf_low", "conf_high", "notes")
+    current$compare_unpaired[delong, delong_cols] <- NA
+    expected$compare_unpaired[delong, delong_cols] <- NA
+  }
+
   for (name in names(expected)) {
     expect_equal(current[[name]], expected[[name]], tolerance = 1e-8, info = name)
   }

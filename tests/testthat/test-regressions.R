@@ -761,8 +761,13 @@ test_that("DeLong notes say which statistic is reported", {
 
   unpaired <- suppressWarnings(dx_delong(a, b, paired = FALSE))
   test <- suppressWarnings(pROC::roc.test(a$roc, b$roc, paired = FALSE, method = "delong"))
-  expect_match(unpaired$notes, "^t statistic, df = [0-9]+\\.[0-9]$")
-  expect_equal(unpaired$p_value, 2 * stats::pt(-abs(unpaired$statistic), test$parameter))
+  if (proc_unpaired_delong_is_normal()) {
+    expect_equal(unpaired$notes, "Z statistic")
+    expect_equal(unpaired$p_value, 2 * stats::pnorm(-abs(unpaired$statistic)))
+  } else {
+    expect_match(unpaired$notes, "^t statistic, df = [0-9]+\\.[0-9]$")
+    expect_equal(unpaired$p_value, 2 * stats::pt(-abs(unpaired$statistic), test$parameter))
+  }
 })
 
 test_that("Generate Confidence Intervals", {

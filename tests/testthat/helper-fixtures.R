@@ -30,3 +30,10 @@ plain_df <- function(x) {
   rownames(x) <- NULL
   x
 }
+
+# pROC 1.20 changed the unpaired DeLong test: it uses the normal distribution
+# (no degrees of freedom) and returns a confidence interval for the difference.
+# Earlier versions use the t distribution and return no interval.
+proc_unpaired_delong_is_normal <- function() {
+  utils::packageVersion("pROC") > "1.19.1"
+}
