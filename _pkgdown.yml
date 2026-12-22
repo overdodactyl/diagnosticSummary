@@ -34,6 +34,7 @@ reference:
   - summary.dx
   - as.data.frame.dx_itd
   - summary.dx_itd
+  - dx_abbreviations
 - title: Data
   desc: Test data sets
   contents:

@@ -443,7 +443,10 @@ print.dx_itd <- function(x, ...) {
 #' @param show_var Include the variable column?
 #' @param show_label Include the label (subgroup) column?
 #' @param measure Names of the measures to include, as in the `measure` column
-#'     of [as.data.frame.dx_itd()]. Defaults to all.
+#'     of [as.data.frame.dx_itd()]. Abbreviations such as "PPV" are also
+#'     accepted (see [dx_abbreviations]). Defaults to all.
+#' @param abbreviate Show abbreviations of the measure names where there is
+#'     one, such as "PPV"? See [dx_abbreviations]. Default is FALSE.
 #' @param ... Not used.
 #' @return A table of the measures and their summaries, made with
 #'     [knitr::kable()]. If knitr is not installed, a data frame.
@@ -454,8 +457,11 @@ print.dx_itd <- function(x, ...) {
 #' summary(fit, show_var = FALSE)
 #' @export
 summary.dx_itd <- function(object, variable = NA, label = NA, show_var = TRUE,
-                           show_label = TRUE, measure = NA, ...) {
-  tmp <- as.data.frame(object, variable = variable, label = label, measure = measure)
+                           show_label = TRUE, measure = NA, abbreviate = FALSE, ...) {
+  tmp <- as.data.frame(
+    object,
+    variable = variable, label = label, measure = measure, abbreviate = abbreviate
+  )
   tmp <- tmp[, c("variable", "label", "measure", "summary")]
   rownames(tmp) <- NULL
 
@@ -483,7 +489,10 @@ summary.dx_itd <- function(object, variable = NA, label = NA, show_var = TRUE,
 #'     `grouping_variables`. Defaults to all.
 #' @param label Subgroups to include: levels of the grouping variables, or
 #'     "Overall". Defaults to all.
-#' @param measure Names of the measures to include. Defaults to all.
+#' @param measure Names of the measures to include. Abbreviations such as
+#'     "PPV" are also accepted (see [dx_abbreviations]). Defaults to all.
+#' @param abbreviate Show abbreviations in the `measure` column where there is
+#'     one, such as "PPV"? See [dx_abbreviations]. Default is FALSE.
 #' @param ... Not used.
 #' @return A data frame with one row per measure, variable, and label, with the
 #'     estimate, confidence interval, and formatted summary.
@@ -494,6 +503,11 @@ summary.dx_itd <- function(object, variable = NA, label = NA, show_var = TRUE,
 #' head(as.data.frame(fit))
 #' @export
 as.data.frame.dx_itd <- function(x, row.names = NULL, optional = TRUE,
-                                 variable = NA, label = NA, measure = NA, ...) {
-  filter_measures(x$measures, variable = variable, label = label, measure = measure)
+                                 variable = NA, label = NA, measure = NA,
+                                 abbreviate = FALSE, ...) {
+  check_flag(abbreviate, "abbreviate")
+  filter_measures(
+    x$measures,
+    variable = variable, label = label, measure = measure, abbreviate = abbreviate
+  )
 }
