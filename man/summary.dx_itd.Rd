@@ -11,6 +11,7 @@
   show_var = TRUE,
   show_label = TRUE,
   measure = NA,
+  abbreviate = FALSE,
   ...
 )
 }
@@ -28,7 +29,11 @@
 \item{show_label}{Include the label (subgroup) column?}
 
 \item{measure}{Names of the measures to include, as in the \code{measure} column
-of \code{\link[=as.data.frame.dx_itd]{as.data.frame.dx_itd()}}. Defaults to all.}
+of \code{\link[=as.data.frame.dx_itd]{as.data.frame.dx_itd()}}. Abbreviations such as "PPV" are also
+accepted (see \link{dx_abbreviations}). Defaults to all.}
+
+\item{abbreviate}{Show abbreviations of the measure names where there is
+one, such as "PPV"? See \link{dx_abbreviations}. Default is FALSE.}
 
 \item{...}{Not used.}
 }

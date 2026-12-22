@@ -12,6 +12,7 @@
   variable = NA,
   label = NA,
   measure = NA,
+  abbreviate = FALSE,
   ...
 )
 }
@@ -31,7 +32,11 @@
 "Overall". Defaults to all.}
 
 \item{measure}{Names of the measures to include, such as "Sensitivity".
+Abbreviations such as "PPV" are also accepted (see \link{dx_abbreviations}).
 Defaults to all.}
+
+\item{abbreviate}{Show abbreviations in the \code{measure} column where there is
+one, such as "PPV"? See \link{dx_abbreviations}. Default is FALSE.}
 
 \item{...}{Not used.}
 }

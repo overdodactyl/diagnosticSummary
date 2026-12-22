@@ -13,7 +13,10 @@
 #' @param show_var Include the variable column?
 #' @param show_label Include the label (subgroup) column?
 #' @param measure Names of the measures to include, as in the `measure` column
-#'     of [as.data.frame.dx()], such as "Sensitivity". Defaults to all.
+#'     of [as.data.frame.dx()], such as "Sensitivity". Abbreviations such as
+#'     "PPV" are also accepted (see [dx_abbreviations]). Defaults to all.
+#' @param abbreviate Show abbreviations of the measure names where there is
+#'     one, such as "PPV"? See [dx_abbreviations]. Default is FALSE.
 #' @param ... Not used.
 #' @return A table of the measures and their summaries at `thresh`, made with
 #'     [knitr::kable()]. If knitr is not installed, a data frame.
@@ -30,7 +33,7 @@
 #' @export
 summary.dx <- function(object, thresh = object$options$setthreshold,
                        variable = NA, label = NA, show_var = TRUE,
-                       show_label = TRUE, measure = NA, ...) {
+                       show_label = TRUE, measure = NA, abbreviate = FALSE, ...) {
   if (length(thresh) != 1 || is.na(thresh)) {
     stop("Must pass a numeric value to thresh")
   }
@@ -39,7 +42,8 @@ summary.dx <- function(object, thresh = object$options$setthreshold,
     thresh = thresh,
     variable = variable,
     label = label,
-    measure = measure
+    measure = measure,
+    abbreviate = abbreviate
   )
 
   tmp <- tmp[, c("variable", "label", "measure", "summary")]
@@ -154,7 +158,10 @@ print_measures <- function(measures, names) {
 #' @param label Subgroups to include: levels of the grouping variables, or
 #'     "Overall". Defaults to all.
 #' @param measure Names of the measures to include, such as "Sensitivity".
+#'     Abbreviations such as "PPV" are also accepted (see [dx_abbreviations]).
 #'     Defaults to all.
+#' @param abbreviate Show abbreviations in the `measure` column where there is
+#'     one, such as "PPV"? See [dx_abbreviations]. Default is FALSE.
 #' @param ... Not used.
 #' @return A data frame with one row per measure, variable, label, and threshold,
 #'     with the estimate, confidence interval, and formatted summary.
@@ -169,7 +176,9 @@ print_measures <- function(measures, names) {
 #' as.data.frame(dx_obj, measure = c("Sensitivity", "Specificity"))
 #' @export
 as.data.frame.dx <- function(x, row.names = NULL, optional = TRUE, thresh = NA,
-                             variable = NA, label = NA, measure = NA, ...) {
+                             variable = NA, label = NA, measure = NA,
+                             abbreviate = FALSE, ...) {
+  check_flag(abbreviate, "abbreviate")
   tmp <- x$measures
 
   if (!identical(thresh, NA)) {
@@ -178,12 +187,20 @@ as.data.frame.dx <- function(x, row.names = NULL, optional = TRUE, thresh = NA,
     tmp <- tmp[keep, ]
   }
 
-  filter_measures(tmp, variable = variable, label = label, measure = measure)
+  filter_measures(tmp, variable = variable, label = label, measure = measure, abbreviate = abbreviate)
+}
+
+# Stop unless `x` is TRUE or FALSE
+check_flag <- function(x, name) {
+  if (!is.logical(x) || length(x) != 1 || is.na(x)) {
+    stop(paste0(name, " should be TRUE or FALSE"), call. = FALSE)
+  }
 }
 
 # Keep the rows of a measures data frame for the given variables, labels, and
-# measures. NA keeps all values.
-filter_measures <- function(tmp, variable = NA, label = NA, measure = NA) {
+# measures. NA keeps all values. Measures can be given by full name or
+# abbreviation, and are shown abbreviated if `abbreviate` is TRUE.
+filter_measures <- function(tmp, variable = NA, label = NA, measure = NA, abbreviate = FALSE) {
   if (!identical(variable, NA)) {
     tmp <- tmp[tmp$variable %in% variable, ]
   }
@@ -191,7 +208,10 @@ filter_measures <- function(tmp, variable = NA, label = NA, measure = NA) {
     tmp <- tmp[tmp$label %in% label, ]
   }
   if (!identical(measure, NA)) {
-    tmp <- tmp[tmp$measure %in% measure, ]
+    tmp <- tmp[tmp$measure %in% expand_measure(measure), ]
+  }
+  if (abbreviate) {
+    tmp$measure <- abbreviate_measure(tmp$measure)
   }
 
   tmp

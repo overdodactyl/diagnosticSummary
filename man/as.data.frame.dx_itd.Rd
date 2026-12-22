@@ -11,6 +11,7 @@
   variable = NA,
   label = NA,
   measure = NA,
+  abbreviate = FALSE,
   ...
 )
 }
@@ -26,7 +27,11 @@
 \item{label}{Subgroups to include: levels of the grouping variables, or
 "Overall". Defaults to all.}
 
-\item{measure}{Names of the measures to include. Defaults to all.}
+\item{measure}{Names of the measures to include. Abbreviations such as
+"PPV" are also accepted (see \link{dx_abbreviations}). Defaults to all.}
+
+\item{abbreviate}{Show abbreviations in the \code{measure} column where there is
+one, such as "PPV"? See \link{dx_abbreviations}. Default is FALSE.}
 
 \item{...}{Not used.}
 }
