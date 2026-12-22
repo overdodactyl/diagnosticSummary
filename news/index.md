@@ -10,6 +10,11 @@
   the t distribution, and a confidence interval for the difference in
   AUC is reported. Results with earlier versions of pROC are unchanged.
 
+- [`dx_plot_rocs()`](https://overdodactyl.github.io/diagnosticSummary/reference/dx_plot_rocs.md)
+  shows each model’s AUC with its confidence interval, and the
+  difference in AUC for each pair of models next to the DeLong p-value.
+  Before, it showed only the p-values.
+
 - R 4.0.0 or later is required, as it is by pROC 1.20.
 
 ## diagnosticSummary 0.1.0

@@ -34,6 +34,7 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="diagnosticsummary-development-version">diagnosticSummary (development version)<a class="anchor" aria-label="anchor" href="#diagnosticsummary-development-version"></a></h2>
 <ul><li><p><code><a href="../reference/dx_delong.html">dx_delong()</a></code> and <code><a href="../reference/dx_compare.html">dx_compare()</a></code> with <code>paired = FALSE</code> work with pROC 1.20, which changes the unpaired DeLong test: the p-value comes from the normal distribution instead of the t distribution, and a confidence interval for the difference in AUC is reported. Results with earlier versions of pROC are unchanged.</p></li>
+<li><p><code><a href="../reference/dx_plot_rocs.html">dx_plot_rocs()</a></code> shows each model’s AUC with its confidence interval, and the difference in AUC for each pair of models next to the DeLong p-value. Before, it showed only the p-values.</p></li>
 <li><p>R 4.0.0 or later is required, as it is by pROC 1.20.</p></li>
 </ul></div>
     <div class="section level2">
