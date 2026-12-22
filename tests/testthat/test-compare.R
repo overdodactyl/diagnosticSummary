@@ -57,11 +57,16 @@ test_that("Compare all model pairs", {
   expect_equal(nrow(unpaired$tests), 9 * length(pairs))
 })
 
-test_that("Unpaired DeLong summary omits missing CI", {
+test_that("Unpaired DeLong summary shows the CI only when pROC returns one", {
   d1 <- suppressWarnings(dx_delong(dx_glm, dx_rf, paired = FALSE))
 
-  expect_true(is.na(d1$conf_low) & is.na(d1$conf_high))
-  expect_equal(d1$summary, formatC(d1$estimate, format = "f", digits = 2))
+  if (proc_unpaired_delong_is_normal()) {
+    expect_false(is.na(d1$conf_low) | is.na(d1$conf_high))
+    expect_equal(d1$summary, conf_int(d1$estimate, d1$conf_low, d1$conf_high, accuracy = 0.01))
+  } else {
+    expect_true(is.na(d1$conf_low) & is.na(d1$conf_high))
+    expect_equal(d1$summary, formatC(d1$estimate, format = "f", digits = 2))
+  }
 })
 
 test_that("Compare results keep numeric columns", {
