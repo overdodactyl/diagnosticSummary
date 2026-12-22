@@ -197,7 +197,7 @@ test_that("Gain, lift, and CAP curves reach their end points", {
   expect_true(all(perfect$y[perfect$x < perfect$x[at_prev]] < 1))
 })
 
-test_that("Multiple ROC plot draws each model and reports DeLong p-values", {
+test_that("Multiple ROC plot draws each model and reports AUCs and DeLong results", {
   skip_if_not_installed("ggplot2")
   dx_rf <- dx(data = dx_heart_failure, true_varname = "truth", pred_varname = "predicted_rf", setthreshold = .3)
   cmp <- dx_compare(list(glm = dx_obj, rf = dx_rf))
@@ -207,7 +207,27 @@ test_that("Multiple ROC plot draws each model and reports DeLong p-values", {
 
   text <- b$data[[length(b$data)]]$label
   delong <- cmp$tests[cmp$tests$test == "DeLong's test for ROC curves", ]
-  expect_equal(text, paste0(delong$models, ": ", format_pvalue(delong$p_value)))
+  auc <- function(d) {
+    m <- as.data.frame(d, variable = "Overall", thresh = .3)
+    m$summary[m$measure == "AUC ROC"]
+  }
+  expect_equal(text, c(
+    paste0("glm AUC: ", auc(dx_obj)),
+    paste0("rf AUC: ", auc(dx_rf)),
+    paste0("glm vs. rf: ", delong$summary, ", ", format_pvalue(delong$p_value))
+  ))
+  expect_match(text[1], "^glm AUC: 0\\.[0-9]+ \\(0\\.[0-9]+, 0\\.[0-9]+\\)$")
+  expect_match(text[3], "^glm vs\\. rf: -?0\\.[0-9]+ \\(-?0\\.[0-9]+, -?0\\.[0-9]+\\), p")
+
+  # One AUC per model and one line per pair, without overlapping
+  three <- suppressWarnings(dx_compare(list(a = dx_obj, b = dx_rf, c = dx_obj), paired = FALSE))
+  b3 <- expect_builds(dx_plot_rocs(three))
+  text3 <- b3$data[[length(b3$data)]]
+  expect_equal(nrow(text3), 6)
+  expect_equal(anyDuplicated(text3$y), 0L)
+
+  none <- expect_builds(dx_plot_rocs(cmp, add_text = FALSE))
+  expect_equal(length(none$data), length(b$data) - 1)
 })
 
 test_that("Forest plot shows Breslow-Day and custom axes", {
