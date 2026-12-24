@@ -57,7 +57,8 @@ the true positive rate (sensitivity) and the false positive rate (1 - specificit
 <span>  ref_lines_color <span class="op">=</span> <span class="st">"#8a8887"</span>,</span>
 <span>  circle_ref_color <span class="op">=</span> <span class="st">"#E4002B"</span>,</span>
 <span>  summary_stats <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">3</span>, <span class="fl">4</span>, <span class="fl">5</span>, <span class="fl">6</span>, <span class="fl">7</span>, <span class="fl">8</span><span class="op">)</span>,</span>
-<span>  filename <span class="op">=</span> <span class="cn">NA</span></span>
+<span>  filename <span class="op">=</span> <span class="cn">NA</span>,</span>
+<span>  abbreviate <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -110,11 +111,19 @@ the true positive rate (sensitivity) and the false positive rate (1 - specificit
 
 
 <dt id="arg-summary-stats">summary_stats<a class="anchor" aria-label="anchor" href="#arg-summary-stats"></a></dt>
-<dd><p>A vector of integers indicating which statistics to include on the ROC curve: row numbers of the overall measures in <code>as.data.frame(dx_obj)</code>. Default is c(1, 2, 3, 4, 5, 6, 7, 8).</p></dd>
+<dd><p>Which statistics to include on the ROC curve, in the order given. Either a vector of
+integers, the row numbers of the overall measures in <code>as.data.frame(dx_obj)</code>, or a character vector of
+measure names, such as <code>c("AUC ROC", "Sensitivity", "PPV")</code>. Names can be full names or abbreviations
+(see <a href="dx_abbreviations.html">dx_abbreviations</a>). Default is c(1, 2, 3, 4, 5, 6, 7, 8).</p></dd>
 
 
 <dt id="arg-filename">filename<a class="anchor" aria-label="anchor" href="#arg-filename"></a></dt>
 <dd><p>File name to create on disk using <code><a href="https://ggplot2.tidyverse.org/reference/ggsave.html" class="external-link">ggplot2::ggsave</a></code>. If left NA, no file will be created.</p></dd>
+
+
+<dt id="arg-abbreviate">abbreviate<a class="anchor" aria-label="anchor" href="#arg-abbreviate"></a></dt>
+<dd><p>Logical; if TRUE, the text annotations use abbreviations of the measure names where there
+is one, such as "PPV" (see <a href="dx_abbreviations.html">dx_abbreviations</a>). This helps the text fit under the curve. Default is FALSE.</p></dd>
 
 </dl></div>
     <div class="section level2">

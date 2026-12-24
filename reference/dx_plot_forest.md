@@ -28,7 +28,8 @@ dx_plot_forest(
   or_lwd = 0.8,
   or_size = 0.35,
   body_or_col = "black",
-  footer_or_col = footer_col
+  footer_or_col = footer_col,
+  abbreviate = FALSE
 )
 ```
 
@@ -64,10 +65,12 @@ dx_plot_forest(
 
 - measures:
 
-  Names of the measures to show as columns. "Odds Ratio" is required.
-  Add "Breslow-Day" to show the p-value of the Breslow-Day test of
-  homogeneous odds ratios in the odds ratio column of each variable's
-  header row.
+  Names of the measures to show as columns, as full names or
+  abbreviations (see
+  [dx_abbreviations](https://overdodactyl.github.io/diagnosticSummary/reference/dx_abbreviations.md)).
+  "Odds Ratio" is required. Add "Breslow-Day" to show the p-value of the
+  Breslow-Day test of homogeneous odds ratios in the odds ratio column
+  of each variable's header row.
 
 - return:
 
@@ -129,6 +132,14 @@ dx_plot_forest(
 - footer_or_col:
 
   Color of odds ratios in the table footer
+
+- abbreviate:
+
+  Logical. Should the column headers use abbreviations of the measure
+  names where there is one, such as "OR"? See
+  [dx_abbreviations](https://overdodactyl.github.io/diagnosticSummary/reference/dx_abbreviations.md).
+  Default is FALSE, which only abbreviates the predictive values (PPV
+  and NPV).
 
 ## Value
 

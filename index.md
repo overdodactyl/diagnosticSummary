@@ -134,9 +134,13 @@ Threshold= 0.3
 
 ## Plots
 
+Long measure names can be abbreviated with `abbreviate = TRUE` (see
+[`?dx_abbreviations`](https://overdodactyl.github.io/diagnosticSummary/reference/dx_abbreviations.md)),
+which helps the text fit under the curve.
+
 ``` r
 
-dx_plot_roc(dx_obj)
+dx_plot_roc(dx_obj, abbreviate = TRUE)
 ```
 
 ![](reference/figures/README-roc-1.svg)

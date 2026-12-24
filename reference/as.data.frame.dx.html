@@ -50,6 +50,7 @@ confidence limits.</p>
 <span>  variable <span class="op">=</span> <span class="cn">NA</span>,</span>
 <span>  label <span class="op">=</span> <span class="cn">NA</span>,</span>
 <span>  measure <span class="op">=</span> <span class="cn">NA</span>,</span>
+<span>  abbreviate <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -84,7 +85,13 @@ confidence limits.</p>
 
 <dt id="arg-measure">measure<a class="anchor" aria-label="anchor" href="#arg-measure"></a></dt>
 <dd><p>Names of the measures to include, such as "Sensitivity".
+Abbreviations such as "PPV" are also accepted (see <a href="dx_abbreviations.html">dx_abbreviations</a>).
 Defaults to all.</p></dd>
+
+
+<dt id="arg-abbreviate">abbreviate<a class="anchor" aria-label="anchor" href="#arg-abbreviate"></a></dt>
+<dd><p>Show abbreviations in the <code>measure</code> column where there is
+one, such as "PPV"? See <a href="dx_abbreviations.html">dx_abbreviations</a>. Default is FALSE.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>

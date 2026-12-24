@@ -14,6 +14,7 @@ as.data.frame(
   variable = NA,
   label = NA,
   measure = NA,
+  abbreviate = FALSE,
   ...
 )
 ```
@@ -41,7 +42,17 @@ as.data.frame(
 
 - measure:
 
-  Names of the measures to include. Defaults to all.
+  Names of the measures to include. Abbreviations such as "PPV" are also
+  accepted (see
+  [dx_abbreviations](https://overdodactyl.github.io/diagnosticSummary/reference/dx_abbreviations.md)).
+  Defaults to all.
+
+- abbreviate:
+
+  Show abbreviations in the `measure` column where there is one, such as
+  "PPV"? See
+  [dx_abbreviations](https://overdodactyl.github.io/diagnosticSummary/reference/dx_abbreviations.md).
+  Default is FALSE.
 
 - ...:
 

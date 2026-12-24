@@ -159,6 +159,8 @@ Helper functions and S3 methods
   : Convert an intention-to-diagnose analysis to a data frame
 - [`summary(`*`<dx_itd>`*`)`](https://overdodactyl.github.io/diagnosticSummary/reference/summary.dx_itd.md)
   : Summarize an intention-to-diagnose analysis
+- [`dx_abbreviations`](https://overdodactyl.github.io/diagnosticSummary/reference/dx_abbreviations.md)
+  : Abbreviations for measures
 
 ## Data
 

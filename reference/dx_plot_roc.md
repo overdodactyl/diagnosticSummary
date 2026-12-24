@@ -22,7 +22,8 @@ dx_plot_roc(
   ref_lines_color = "#8a8887",
   circle_ref_color = "#E4002B",
   summary_stats = c(1, 2, 3, 4, 5, 6, 7, 8),
-  filename = NA
+  filename = NA,
+  abbreviate = FALSE
 )
 ```
 
@@ -80,8 +81,12 @@ dx_plot_roc(
 
 - summary_stats:
 
-  A vector of integers indicating which statistics to include on the ROC
-  curve: row numbers of the overall measures in `as.data.frame(dx_obj)`.
+  Which statistics to include on the ROC curve, in the order given.
+  Either a vector of integers, the row numbers of the overall measures
+  in `as.data.frame(dx_obj)`, or a character vector of measure names,
+  such as `c("AUC ROC", "Sensitivity", "PPV")`. Names can be full names
+  or abbreviations (see
+  [dx_abbreviations](https://overdodactyl.github.io/diagnosticSummary/reference/dx_abbreviations.md)).
   Default is c(1, 2, 3, 4, 5, 6, 7, 8).
 
 - filename:
@@ -89,6 +94,13 @@ dx_plot_roc(
   File name to create on disk using
   [`ggplot2::ggsave`](https://ggplot2.tidyverse.org/reference/ggsave.html).
   If left NA, no file will be created.
+
+- abbreviate:
+
+  Logical; if TRUE, the text annotations use abbreviations of the
+  measure names where there is one, such as "PPV" (see
+  [dx_abbreviations](https://overdodactyl.github.io/diagnosticSummary/reference/dx_abbreviations.md)).
+  This helps the text fit under the curve. Default is FALSE.
 
 ## Value
 

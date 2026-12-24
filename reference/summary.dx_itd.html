@@ -49,6 +49,7 @@ dx_itd object."><meta property="og:image" content="https://overdodactyl.github.i
 <span>  show_var <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  show_label <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  measure <span class="op">=</span> <span class="cn">NA</span>,</span>
+<span>  abbreviate <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -81,7 +82,13 @@ dx_itd object."><meta property="og:image" content="https://overdodactyl.github.i
 
 <dt id="arg-measure">measure<a class="anchor" aria-label="anchor" href="#arg-measure"></a></dt>
 <dd><p>Names of the measures to include, as in the <code>measure</code> column
-of <code><a href="as.data.frame.dx_itd.html">as.data.frame.dx_itd()</a></code>. Defaults to all.</p></dd>
+of <code><a href="as.data.frame.dx_itd.html">as.data.frame.dx_itd()</a></code>. Abbreviations such as "PPV" are also
+accepted (see <a href="dx_abbreviations.html">dx_abbreviations</a>). Defaults to all.</p></dd>
+
+
+<dt id="arg-abbreviate">abbreviate<a class="anchor" aria-label="anchor" href="#arg-abbreviate"></a></dt>
+<dd><p>Show abbreviations of the measure names where there is
+one, such as "PPV"? See <a href="dx_abbreviations.html">dx_abbreviations</a>. Default is FALSE.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>

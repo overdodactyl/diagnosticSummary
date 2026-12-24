@@ -15,6 +15,7 @@ summary(
   show_var = TRUE,
   show_label = TRUE,
   measure = NA,
+  abbreviate = FALSE,
   ...
 )
 ```
@@ -52,7 +53,17 @@ summary(
 
   Names of the measures to include, as in the `measure` column of
   [`as.data.frame.dx()`](https://overdodactyl.github.io/diagnosticSummary/reference/as.data.frame.dx.md),
-  such as "Sensitivity". Defaults to all.
+  such as "Sensitivity". Abbreviations such as "PPV" are also accepted
+  (see
+  [dx_abbreviations](https://overdodactyl.github.io/diagnosticSummary/reference/dx_abbreviations.md)).
+  Defaults to all.
+
+- abbreviate:
+
+  Show abbreviations of the measure names where there is one, such as
+  "PPV"? See
+  [dx_abbreviations](https://overdodactyl.github.io/diagnosticSummary/reference/dx_abbreviations.md).
+  Default is FALSE.
 
 - ...:
 

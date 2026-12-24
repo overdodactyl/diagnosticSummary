@@ -65,7 +65,8 @@ The <code>dx</code> object must be created with <code>grouping_variables</code>.
 <span>  or_lwd <span class="op">=</span> <span class="fl">0.8</span>,</span>
 <span>  or_size <span class="op">=</span> <span class="fl">0.35</span>,</span>
 <span>  body_or_col <span class="op">=</span> <span class="st">"black"</span>,</span>
-<span>  footer_or_col <span class="op">=</span> <span class="va">footer_col</span></span>
+<span>  footer_or_col <span class="op">=</span> <span class="va">footer_col</span>,</span>
+<span>  abbreviate <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -103,7 +104,8 @@ or "log10".</p></dd>
 
 
 <dt id="arg-measures">measures<a class="anchor" aria-label="anchor" href="#arg-measures"></a></dt>
-<dd><p>Names of the measures to show as columns. "Odds Ratio" is
+<dd><p>Names of the measures to show as columns, as full names or
+abbreviations (see <a href="dx_abbreviations.html">dx_abbreviations</a>). "Odds Ratio" is
 required. Add "Breslow-Day" to show the p-value of the Breslow-Day test
 of homogeneous odds ratios in the odds ratio column of each variable's
 header row.</p></dd>
@@ -166,6 +168,13 @@ number of rows, values are repeated.</p></dd>
 
 <dt id="arg-footer-or-col">footer_or_col<a class="anchor" aria-label="anchor" href="#arg-footer-or-col"></a></dt>
 <dd><p>Color of odds ratios in the table footer</p></dd>
+
+
+<dt id="arg-abbreviate">abbreviate<a class="anchor" aria-label="anchor" href="#arg-abbreviate"></a></dt>
+<dd><p>Logical. Should the column headers use abbreviations of
+the measure names where there is one, such as "OR"? See
+<a href="dx_abbreviations.html">dx_abbreviations</a>. Default is FALSE, which only abbreviates the
+predictive values (PPV and NPV).</p></dd>
 
 </dl></div>
     <div class="section level2">

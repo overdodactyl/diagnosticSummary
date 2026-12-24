@@ -2,6 +2,31 @@
 
 ## diagnosticSummary (development version)
 
+- Measure names can be abbreviated, such as “PPV” for “Positive
+  Predictive Value” (see
+  [`?dx_abbreviations`](https://overdodactyl.github.io/diagnosticSummary/reference/dx_abbreviations.md)
+  for the list). [`summary()`](https://rdrr.io/r/base/summary.html),
+  [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html),
+  [`dx_plot_roc()`](https://overdodactyl.github.io/diagnosticSummary/reference/dx_plot_roc.md),
+  and
+  [`dx_plot_forest()`](https://overdodactyl.github.io/diagnosticSummary/reference/dx_plot_forest.md)
+  have a new `abbreviate` argument, which is `FALSE` by default. This
+  helps the text on
+  [`dx_plot_roc()`](https://overdodactyl.github.io/diagnosticSummary/reference/dx_plot_roc.md)
+  fit under the curve. Results still store the full names.
+
+- Arguments that select measures by name accept abbreviations as well as
+  full names: `measure` in
+  [`summary()`](https://rdrr.io/r/base/summary.html) and
+  [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html), and
+  `measures` in
+  [`dx_plot_forest()`](https://overdodactyl.github.io/diagnosticSummary/reference/dx_plot_forest.md).
+
+- `summary_stats` in
+  [`dx_plot_roc()`](https://overdodactyl.github.io/diagnosticSummary/reference/dx_plot_roc.md)
+  accepts measure names as well as row numbers, such as
+  `summary_stats = c("AUC ROC", "Sensitivity", "PPV")`.
+
 - [`dx_delong()`](https://overdodactyl.github.io/diagnosticSummary/reference/dx_delong.md)
   and
   [`dx_compare()`](https://overdodactyl.github.io/diagnosticSummary/reference/dx_compare.md)
