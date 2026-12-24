@@ -1,0 +1,58 @@
+# Opens an issue when the version of pROC on CRAN reaches WATCH_VERSION.
+# pROC 1.20 changes the unpaired DeLong test. The released diagnosticSummary
+# 0.1.0 has tests that fail with it, so a new release is needed once it is on
+# CRAN. The issue is only opened once.
+on:
+  schedule:
+    # Mondays at 13:00 UTC
+    - cron: '0 13 * * 1'
+  workflow_dispatch:
+
+name: proc-watch
+
+permissions:
+  issues: write
+
+jobs:
+  proc-watch:
+    runs-on: ubuntu-latest
+    env:
+      WATCH_VERSION: '1.20'
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Get the pROC version on CRAN
+        id: cran
+        run: |
+          version=$(curl -fsSL https://cloud.r-project.org/web/packages/pROC/DESCRIPTION |
+            sed -n 's/^Version:[[:space:]]*//p')
+          if [ -z "$version" ]; then
+            echo "Could not read the pROC version from CRAN" >&2
+            exit 1
+          fi
+          echo "pROC on CRAN: $version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          # Reached when WATCH_VERSION sorts first (or the two are equal)
+          lowest=$(printf '%s\n%s\n' "$WATCH_VERSION" "$version" | sort -V | head -n 1)
+          if [ "$lowest" = "$WATCH_VERSION" ]; then
+            echo "reached=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "reached=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open an issue
+        if: steps.cran.outputs.reached == 'true'
+        env:
+          CRAN_VERSION: ${{ steps.cran.outputs.version }}
+        run: |
+          title="pROC $WATCH_VERSION is on CRAN"
+          existing=$(gh issue list --state all --search "\"$title\" in:title" --json number --jq 'length')
+          if [ "$existing" != "0" ]; then
+            echo "An issue already exists"
+            exit 0
+          fi
+          gh issue create --title "$title" --body "pROC $CRAN_VERSION is on CRAN.
+
+          The released diagnosticSummary has tests that fail with pROC $WATCH_VERSION or later, so the CRAN checks will start failing. The development version works with both. Release a new version to CRAN.
+
+          Opened by the proc-watch workflow, which can be removed once the release is out."
